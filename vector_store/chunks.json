@@ -1,0 +1,317 @@
+[
+    {
+        "source": "00_company_overview.md",
+        "section": "Northwind — Company Overview",
+        "content": "**Document type:** Fictional company context  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Office of the CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "00_company_overview.md",
+        "section": "1. About Northwind",
+        "content": "Northwind is a fictional software company with approximately 40 employees. It builds and operates cloud-based business software for business customers. Its teams include Engineering, Product, Customer Support, Operations, and Security.\n\nNorthwind encourages employees to use AI assistants to learn, write, research, and improve productivity. AI tools are not automatically trusted sources of company policy. Employees remain responsible for checking important recommendations against approved Northwind procedures."
+    },
+    {
+        "source": "00_company_overview.md",
+        "section": "2. Teams and responsibilities",
+        "content": "| Role | Main responsibility |\n|---|---|\n| Chief Technology Officer (CTO) | Sets engineering direction and resolves policy disputes |\n| Engineering Lead | Owns engineering delivery practices and code-review standards |\n| Developer | Builds, tests, reviews, and maintains software |\n| On-call Engineer | Monitors production and handles operational escalations |\n| Incident Lead | Coordinates response during a declared production incident |\n| Security Owner | Advises on security risks, access, and sensitive data |\n| Product Manager | Owns product priorities and customer requirements |\n\nThese are role names, not named real people. In a real deployment, the company would maintain a current directory mapping roles to actual people and contact methods."
+    },
+    {
+        "source": "00_company_overview.md",
+        "section": "3. Company priorities",
+        "content": "Northwind's operating priorities are:\n\n1. Protect customer data and company systems.\n2. Keep production services reliable.\n3. Make changes reviewable, traceable, and reversible.\n4. Help employees understand decisions rather than blindly follow AI output.\n5. Use AI as an assistant, not as an authority that can approve work."
+    },
+    {
+        "source": "00_company_overview.md",
+        "section": "4. How to interpret this knowledge base",
+        "content": "- The policy documents in this folder are fictional sample policies created for the Recon assessment.\n- A policy requirement takes precedence over a general guideline.\n- A specific, approved exception applies only to its stated scope and duration.\n- If two documents conflict, appear outdated, or do not answer a question, Recon should say so and request confirmation from the responsible owner. It must not invent an answer.\n- A successful technical check (such as CI) is not equivalent to a human approval unless a policy explicitly says so.\n- Recon can explain requirements and flag missing evidence. It cannot claim that an approval exists unless it has verified evidence from an authorized source."
+    },
+    {
+        "source": "00_company_overview.md",
+        "section": "5. AI use",
+        "content": "Employees may use approved AI assistants for routine work. They must not paste secrets, credentials, or restricted customer data into an AI tool unless the tool and use case have been explicitly approved under Northwind's data-handling rules.\n\nAI-generated advice does not override Northwind policy, an authorized approver, or an incident command decision."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "Northwind — Release and Deployment Policy",
+        "content": "**Document type:** Fictional company policy  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Engineering Lead  \n**Approver:** CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "1. Purpose and scope",
+        "content": "This policy defines the minimum checks and approvals required before deploying changes to Northwind production systems. It applies to employees and contractors who propose, approve, or perform production releases."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "2. Standard production release process",
+        "content": "A standard production release must complete all of the following:\n\n1. The change is submitted through a pull request (PR).\n2. Required code review is completed by an authorized reviewer who is not the author.\n3. Required automated tests and CI checks pass.\n4. The release owner confirms the deployment plan and a suitable rollback approach.\n5. Any time-specific or risk-specific approval in this policy is obtained.\n6. The deployment is performed through the approved deployment process.\n7. The outcome is checked and recorded in the release record.\n\nPassing CI alone does not authorize a production deployment."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "Monday to Thursday",
+        "content": "A standard production release may proceed after the standard process above is complete. The release owner must still follow any additional approval requirements for high-risk changes, sensitive systems, or active incidents."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "Friday",
+        "content": "A production release on Friday requires explicit approval from the on-call engineer **before deployment**.\n\n- The approval must identify the change or release.\n- The approval must be recorded in the approved release or change record.\n- A verbal or chat acknowledgement that cannot be verified later is not sufficient evidence for the release record.\n- A green CI result does not replace on-call approval.\n- If the on-call engineer cannot be reached, the release must be postponed unless the emergency process below is formally invoked."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "Weekends and company holidays",
+        "content": "Production releases are normally postponed. An exception requires the emergency release process and approval from the incident lead. The on-call engineer must be involved in operational coordination."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "4. Emergency releases",
+        "content": "An emergency release is permitted only to address an active production incident or an urgent security issue where delaying the change would create greater risk.\n\nBefore deployment:\n\n1. An incident must be declared and an incident lead identified.\n2. The incident lead must explicitly approve the emergency change.\n3. The on-call engineer must be informed and involved in coordinating the deployment.\n4. The change must be as small and targeted as reasonably possible.\n5. The team must record the reason, approver, scope, and rollback plan.\n\nIf immediate action is necessary to reduce imminent harm and normal recording is temporarily impossible, the incident lead must ensure the missing record is completed as soon as practical after stabilization. This narrow emergency exception is not a general bypass for ordinary releases."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "5. High-risk changes",
+        "content": "Changes affecting authentication, authorization, payment processing, customer data, production databases, or core infrastructure require review by the relevant system owner in addition to the standard review process. The Engineering Lead may require additional checks."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "6. Evidence of approval",
+        "content": "An approval is valid only when it comes from a person authorized for that approval and is recorded in the approved change/release system with enough context to identify the change.\n\nRecon must not infer approval from:\n- A passing CI pipeline.\n- A merged pull request.\n- A message saying “looks good” without an identifiable authorized approver and change context.\n- The fact that a previous release was approved.\n\nIf Recon cannot access the approval system, it must say that approval is **not verified** and ask the employee to check the record. It must not state that approval was denied or absent unless it has checked an authoritative source."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "7. Exceptions and questions",
+        "content": "Only the CTO or a formally delegated authority may approve a policy exception. The exception must be explicit, scoped, time-limited, and recorded. If the policy is unclear, pause the release and ask the Engineering Lead or CTO."
+    },
+    {
+        "source": "01_release_and_deployment_policy.md",
+        "section": "8. Examples",
+        "content": "| Situation | Expected decision |\n|---|---|\n| Tuesday release, review and CI complete, rollback plan ready | May proceed if no other approval requirement applies |\n| Friday release, CI passed, no verified on-call approval | Do not deploy yet; obtain and record on-call approval |\n| Friday release, verified on-call approval and standard checks complete | May proceed if no other requirement applies |\n| Friday production outage requiring emergency fix | Follow emergency process; incident lead approval and on-call coordination required |\n| Friday PR merged but approval record cannot be checked | Approval is unverified; check the authoritative record before deployment |"
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "Northwind — Security and Data Handling Policy",
+        "content": "**Document type:** Fictional company policy  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Security Owner  \n**Approver:** CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "1. Purpose",
+        "content": "This policy sets basic expectations for protecting Northwind systems, credentials, and customer information. It applies to employees, contractors, and anyone handling Northwind information."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "2. Information categories",
+        "content": "For this sample policy, information is classified as:\n\n- **Public:** Approved for public release.\n- **Internal:** Ordinary non-public business information.\n- **Confidential:** Sensitive business, operational, or customer information.\n- **Restricted:** Credentials, authentication secrets, private keys, security tokens, and highly sensitive customer information.\n\nWhen unsure, treat information as Confidential and ask the Security Owner."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "3. Credentials and secrets",
+        "content": "- Never place passwords, API keys, access tokens, private keys, or recovery codes in source code, public repositories, issue descriptions, or ordinary AI prompts.\n- Store secrets only in the company-approved secrets manager.\n- Do not share individual credentials with colleagues.\n- Rotate a secret promptly if it may have been exposed and notify the Security Owner.\n- Use least-privilege access and remove access when it is no longer required."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "4. Customer and production data",
+        "content": "- Access customer data only when required for an authorized work task.\n- Use synthetic or anonymized data for development and demonstrations whenever possible.\n- Do not copy production customer data to personal devices or unapproved services.\n- Do not expose customer personal information in AI prompts unless the specific AI service and use case have been explicitly approved.\n- Follow applicable customer commitments and internal retention requirements."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "5. Use of AI assistants",
+        "content": "Before submitting information to an AI assistant, employees must consider the information classification and whether that assistant is approved for the data.\n\nUnless explicit approval exists, do not submit:\n- Restricted information.\n- Production credentials or secrets.\n- Customer personal data.\n- Confidential incident details that could expose customers or systems.\n\nAI-generated code or advice must be reviewed and tested before use. AI output is not a security approval."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "6. Security incidents",
+        "content": "Suspected credential exposure, unauthorized access, data leakage, or malware must be reported promptly to the Security Owner and the on-call engineer. Do not attempt to conceal or quietly work around a suspected incident."
+    },
+    {
+        "source": "02_security_and_data_handling_policy.md",
+        "section": "7. Recon behaviour",
+        "content": "Recon should flag obvious requests to reveal, paste, or commit secrets and should remind employees to use approved secure channels. Recon must not request that an employee paste a secret into the chat to verify it. Recon cannot determine whether a service is approved unless it has access to a current authoritative approved-tools list."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "Northwind — Engineering and Code Review Guidelines",
+        "content": "**Document type:** Fictional engineering guideline  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Engineering Lead  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "1. Purpose",
+        "content": "These guidelines describe Northwind's normal software development workflow. They support the mandatory requirements in the Release and Deployment Policy; they do not replace that policy."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "2. Pull requests",
+        "content": "- Submit production-bound changes through a pull request.\n- Keep a pull request focused and explain its purpose, impact, and testing.\n- Do not approve your own pull request.\n- Obtain at least one approval from an authorized reviewer before merging, unless a documented emergency exception applies.\n- Resolve or explicitly disposition review comments before merging."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "3. Testing and CI",
+        "content": "- Run relevant automated tests before requesting review.\n- Required CI checks must pass before merging.\n- Investigate failed or flaky checks; do not hide or bypass failures to make a pipeline green.\n- A green pipeline confirms only the checks that actually ran. It does not prove that a change is safe, approved, or compliant with every policy."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "4. Production readiness",
+        "content": "Before a production change, the owner should understand:\n- What is changing and which services are affected.\n- Whether database migrations or customer-visible changes are involved.\n- How success will be monitored.\n- How to roll back or mitigate the change.\n- Whether additional approvals are required by the Release and Deployment Policy."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "5. Changes to sensitive systems",
+        "content": "Changes to payment processing, authentication, authorization, customer data handling, production databases, or core infrastructure should be reviewed by the relevant system owner. Follow the security policy and release policy for additional controls."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "6. Documentation and learning",
+        "content": "Document important operational decisions where the team can find them. When an AI assistant gives advice that conflicts with a written guideline, follow the approved Northwind document and raise the discrepancy with the owner."
+    },
+    {
+        "source": "03_engineering_and_code_review_guidelines.md",
+        "section": "7. Guideline versus policy",
+        "content": "These guidelines describe normal good practice. Mandatory approval rules and restrictions are defined in policy documents. If there is a conflict, follow the more specific approved policy and ask the Engineering Lead to resolve ambiguity."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "Northwind — Team Decisions and Ways of Working",
+        "content": "**Document type:** Fictional decision log  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Engineering Lead  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "1. Purpose",
+        "content": "This page records a small set of fictional Northwind engineering decisions. It is intended to give Recon organizational context beyond generic engineering advice."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "DEC-001 — Friday production release approval",
+        "content": "**Decision:** Every Friday production release requires explicit on-call engineer approval before deployment.  \n**Reason:** Northwind wants an identified operational owner available for changes made before the weekend.  \n**Authority:** CTO, recorded in the Release and Deployment Policy.  \n**Status:** Active."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "DEC-002 — CI is not an approval",
+        "content": "**Decision:** Passing CI checks does not replace human code review, on-call approval, or other required authorization.  \n**Reason:** Automated checks cannot make every operational or business decision.  \n**Authority:** Engineering Lead.  \n**Status:** Active."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "DEC-003 — Record material approvals",
+        "content": "**Decision:** Production approvals must be recorded in the approved release/change record so that the team can audit what was authorized.  \n**Reason:** A traceable record avoids ambiguity during incidents and handovers.  \n**Authority:** Engineering Lead.  \n**Status:** Active."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "DEC-004 — Ask when context is missing",
+        "content": "**Decision:** Employees should ask the responsible owner when a policy is missing, unclear, or contradictory rather than assuming that an action is allowed. AI assistants should follow the same principle.  \n**Reason:** Confident guesses can create operational and security risks.  \n**Authority:** CTO.  \n**Status:** Active."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "DEC-005 — AI is an assistant, not an approver",
+        "content": "**Decision:** AI tools may explain procedures and help prepare work, but they cannot approve production changes, grant access, or waive policy requirements.  \n**Reason:** Accountability remains with authorized employees.  \n**Authority:** CTO.  \n**Status:** Active."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "3. Decision precedence",
+        "content": "When information conflicts:\n1. Follow a current, explicit policy for the relevant situation.\n2. Follow a specific, approved, documented exception within its scope and validity period.\n3. Use current team decisions and engineering guidelines for matters not covered by policy.\n4. If the conflict remains unresolved, pause the consequential action and ask the document owner or CTO.\n\nA casual chat message or an AI-generated answer does not amend an approved policy."
+    },
+    {
+        "source": "04_team_decisions_and_ways_of_working.md",
+        "section": "4. Change management",
+        "content": "The Engineering Lead maintains engineering decisions. The CTO resolves disputes about company-wide policy. Changes should include a decision date, owner, reason, scope, and status. Superseded decisions should be marked as superseded rather than silently deleted."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "Northwind — Production Incident Response Runbook",
+        "content": "**Document type:** Fictional operational runbook  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** On-call Engineer  \n**Approver:** CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "1. Purpose",
+        "content": "This runbook describes the initial response to a suspected production incident. It is a sample operational procedure, not a substitute for a live incident-management system."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "2. Initial response",
+        "content": "When a production issue is reported:\n\n1. Confirm the reported impact using approved monitoring and logs.\n2. Notify the on-call engineer.\n3. If the issue is significant or requires coordinated action, the on-call engineer or Engineering Lead declares an incident and identifies an incident lead.\n4. Record the time, symptoms, affected service, customer impact if known, and actions taken.\n5. Prioritize customer and system safety over restoring service quickly at any cost.\n\nDo not include credentials or unnecessary customer personal data in incident notes or AI prompts."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "3. Roles during an incident",
+        "content": "- **Incident Lead:** Coordinates response, assigns work, communicates status, and approves emergency changes under the release policy.\n- **On-call Engineer:** Investigates operational symptoms, coordinates technical response, and monitors production.\n- **Service Owner:** Provides service-specific technical knowledge.\n- **Security Owner:** Must be involved when a security event, credential exposure, or suspected data breach is involved.\n- **Communications Owner:** Shares approved internal or customer updates when assigned.\n\nOne person may temporarily perform more than one role in a small incident, but the incident lead must be clearly identified."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "4. Emergency changes",
+        "content": "An emergency production change must follow the Emergency Releases section of the Release and Deployment Policy.\n\nThe incident lead must explicitly approve the emergency change, and the on-call engineer must be informed and involved in coordination. Record the reason, scope, approver, deployment time, validation, and rollback or mitigation plan.\n\nDo not label an ordinary feature release as an emergency merely to bypass a release window or approval."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "5. Stabilization and recovery",
+        "content": "- Prefer the smallest safe mitigation.\n- Monitor service health after a change.\n- Confirm whether customer impact has stopped or reduced.\n- If a change worsens the incident, use the approved rollback or mitigation plan.\n- Preserve relevant logs and records according to company procedures."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "6. After the incident",
+        "content": "When service is stable:\n- Record a timeline and actions taken.\n- Identify follow-up work and owners.\n- Conduct a blameless review for significant incidents.\n- Update runbooks or policies when the review identifies a real gap."
+    },
+    {
+        "source": "05_incident_response_runbook.md",
+        "section": "7. Recon limitations",
+        "content": "Unless connected to Northwind's live incident system, Recon cannot know whether an incident has been declared, who is currently incident lead, or whether an emergency approval was recorded. It must ask the employee to verify those facts rather than assume them."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "Northwind — Access Control Policy",
+        "content": "**Document type:** Fictional company policy  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** Security Owner  \n**Approver:** CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "1. Purpose and scope",
+        "content": "This policy defines basic access expectations for Northwind applications, cloud environments, source repositories, and production systems."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "2. Core principles",
+        "content": "- Grant the minimum access required for a person's current responsibilities.\n- Use individual accounts; shared personal accounts are not permitted.\n- Use multi-factor authentication where supported and required by the service.\n- Keep access requests and approvals traceable.\n- Remove or adjust access when a person's role changes or their engagement ends."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "3. Requesting access",
+        "content": "An employee requesting access must state:\n- The system or resource required.\n- The business reason.\n- The level of access needed.\n- The expected duration, if temporary.\n\nThe relevant system owner or authorized manager must approve the request before access is granted. Production access requires explicit approval from the system owner and must be limited to the task."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "4. Privileged and production access",
+        "content": "- Production administrator access is restricted to authorized personnel.\n- Use elevated privileges only when necessary.\n- Do not use production access for routine development or experimentation.\n- Do not share credentials or bypass access controls.\n- Record material changes to privileged access."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "5. Reviews and revocation",
+        "content": "System owners should periodically review access and remove permissions that are no longer needed. Temporary access should expire or be reviewed at the agreed time."
+    },
+    {
+        "source": "06_access_control_policy.md",
+        "section": "6. Recon limitations",
+        "content": "Recon must not claim that a person is authorized unless it can verify their identity, role, and current permissions against an authoritative access system. A statement in a chat conversation is not proof of authorization."
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "Northwind — Employee and AI Usage Handbook",
+        "content": "**Document type:** Fictional employee guidance  \n**Version:** 1.0  \n**Status:** Sample data for the Recon assessment  \n**Owner:** People Operations and Engineering  \n**Approver:** CTO  \n**Last reviewed:** 2 December 2026"
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "1. Working principles",
+        "content": "Northwind expects employees to:\n- Act in the best interests of customers and the company.\n- Ask questions when expectations or procedures are unclear.\n- Communicate risks early.\n- Document decisions that materially affect customers, security, or production.\n- Treat colleagues respectfully and share knowledge."
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "2. Using AI assistants",
+        "content": "AI assistants can help employees:\n- Understand unfamiliar code and concepts.\n- Draft documentation, tests, and routine communications.\n- Explore options and identify potential risks.\n- Summarize information that the employee is authorized to share.\n\nEmployees must:\n- Verify important AI-generated claims.\n- Check company policies before consequential actions.\n- Review and test generated code.\n- Avoid submitting information prohibited by the Security and Data Handling Policy.\n- Remember that AI output is not authorization or approval."
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "3. Consequential actions",
+        "content": "Before deploying to production, changing access permissions, handling sensitive customer data, or making another consequential operational change, employees must consult the applicable Northwind policy and obtain required approvals.\n\nIf an AI assistant gives advice that conflicts with Northwind policy, do not follow the conflicting advice. Raise unclear or conflicting guidance with the relevant owner."
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "4. Learning and ownership",
+        "content": "Employees should use AI to improve their understanding, not to hand over accountability. When Recon flags a policy issue, it should explain:\n- Which policy or decision is relevant.\n- What part of the proposed action may conflict.\n- What information or approval is missing.\n- What safe next step the employee can take.\n\nRecon should be respectful and educational. It should not shame employees or pretend to have authority it does not possess."
+    },
+    {
+        "source": "07_employee_and_ai_usage_handbook.md",
+        "section": "5. Important limitation",
+        "content": "This handbook is fictional sample data for the assessment. It is not legal, HR, or regulatory advice and does not describe a real Northwind organization."
+    }
+]
